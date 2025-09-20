@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+/* Custom Fonts */
+@font-face {
+  font-family: "ITC Avant Garde Gothic Pro";
+  src: url("/fonts/ITCAvantGardeGothicProBook.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ITC Avant Garde Gothic Pro";
+  src: url("/fonts/ITCAvantGardeGothicProMedium.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ITC Avant Garde Gothic Pro";
+  src: url("/fonts/ITCAvantGardeGothicProBold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --size-unit: 16;
+  --size-container-ideal: 1440;
+  --size-container-min: 992px;
+  --size-container-max: 1920px;
+  --size-container: clamp(
+    var(--size-container-min),
+    100vw,
+    var(--size-container-max)
+  );
+  --size-font: calc(
+    var(--size-container) / (var(--size-container-ideal) / var(--size-unit))
+  );
+
+  --background: #ffffff;
+  --foreground: #000;
+  --font-avant-garde: "ITC Avant Garde Gothic Pro", sans-serif;
+  --primary: #000;
+  --secondary: #000000;
+  --dark: #1f2032;
+  --light-blue: #d6e1ef;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-dark: var(--dark);
+  --color-light-blue: var(--light-blue);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-avant-garde: var(--font-avant-garde);
+}
+
+body {
+  color: var(--foreground);
+  font-size: var(--size-font);
+  font-family: var(--font-avant-garde);
+}
+
+@media screen and (max-width: 991px) {
+  :root {
+    --size-container-ideal: 834;
+    --size-container-min: 768px;
+    --size-container-max: 991px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  :root {
+    --size-container-ideal: 700;
+    --size-container-min: 480px;
+    --size-container-max: 767px;
+  }
+}
+@media screen and (max-width: 479px) {
+  :root {
+    --size-container-ideal: 650;
+    --size-container-min: 320px;
+    --size-container-max: 479px;
+  }
+}
+
+.link_underline {
+  position: relative;
+}
+
+.link_underline::before {
+  content: "";
+  position: absolute;
+  bottom: 0.17em;
+  left: 0;
+  width: 100%;
+  height: 0.0625em;
+  background-color: currentColor;
+  transition: transform 0.735s cubic-bezier(0.625, 0.05, 0, 1);
+  transform-origin: right;
+  transform: scaleX(0) rotate(0.001deg);
+}
+
+#transition-overlay {
+  will-change: "width, height, top, left";
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.link_underline:hover::before {
+  transform-origin: left;
+  transform: scaleX(1) rotate(0.001deg);
+}
+
+.link_underline.active::before {
+  transform-origin: left;
+  transform: scaleX(1) rotate(0.001deg);
+}
+
+.footer_links {
+  @apply flex flex-col items-start w-full;
+}
+
+.footer_links_style {
+  @apply font-medium text-light-blue;
+}
+
+.horizontal_line {
+  @apply flex flex-col mb-4 relative border border-black gap-0;
+}
+
+.hamburger_line {
+  @apply bg-black w-[23px] h-[0.125em] transition-transform duration-[700ms] ease-[cubic-bezier(0.5,0.5,0,1)];
+}
+
+.hamburger_line:first-child {
+  @apply -translate-y-[0.25em];
+}
+.hamburger_line:last-child {
+  @apply translate-y-[0.25em];
+}
+
+.group:hover .hamburger_line:first-child {
+  @apply translate-y-[0.25em];
+}
+.group:hover .hamburger_line:last-child {
+  @apply -translate-y-[0.25em];
+}
+
+.card_button_style {
+  @apply inline-flex items-center md:text-[0.8em] justify-center gap-2 border border-black  px-[0.7em] py-[0.4em] pb-[0.25em] pl-[0.75em] font-avant-garde font-medium leading-[1];
+}
+
+.work_description_btn {
+  @apply tracking-[-.02em] text-[1.9em] md:text-[1.1875em] font-medium;
+}
+
+.footerInfo_style {
+  @apply font-avant-garde font-medium leading-[1.25];
+}
+
+/* WORK DETAIL PAGE STYLES */
+
+.work-detail-desc {
+  grid-area: span 1 / span 2 / span 1 / span 2;
+}
+.work-detail-service {
+  grid-area: span 1 / span 1 / span 1 / span 1;
+}
+@media screen and (max-width: 991px) {
+  .work-detail-desc {
+    grid-column: span 4 / span 4;
+  }
+  .work-detail-service {
+    grid-column: span 2 / span 2;
+  }
+  .work-detail-credit {
+    grid-area: span 1 / span 2 / span 1 / span 2;
+  }
+}
+
+.contact_grid {
+  grid-column-gap: 2rem;
+  grid-row-gap: 2rem;
+  grid-template-rows: auto;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-auto-columns: 1fr;
+  margin-top: 6em;
+  display: grid;
+}
+@media screen and (max-width: 991px) {
+  .contact_grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+@media screen and (max-width: 767px) {
+  .contact_grid,
+  .about_grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* FOOTER STYLES */
+.footer_layout_list {
+  grid-auto-columns: 1fr;
+  place-items: start;
+  width: 100%;
+  display: grid;
+  grid-template-rows: auto;
+
+  grid-column-gap: 5em;
+  grid-row-gap: 2em;
+  letter-spacing: -0.02em;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+}
+
+.copyright-wrapper {
+  grid-area: 1 / 1 / 2 / 4;
+}
+
+.get_in_touch {
+  grid-area: 1 / 5 / 2 / 7;
+}
+
+.footer_location {
+  grid-area: 1 / 7 / 2 / 9;
+}
+
+@media screen and (max-width: 991px) {
+  .footer_layout_list {
+    grid-template-columns: 1fr 1fr 1fr;
+    padding-top: 5vw;
+  }
+
+  .copyright-wrapper {
+    grid-area: span 1 / span 2 / span 1 / span 2;
+  }
+
+  .get_in_touch {
+    grid-area: 1 / 3 / 2 / 4;
+  }
+
+  .footer_location {
+    grid-area: 2 / 3 / 3 / 4;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .footer_layout_list {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+
+  .copyright-wrapper {
+    grid-column: span 4 / span 4;
+  }
+
+  .get_in_touch {
+    grid-area: span 1 / span 4 / span 1 / span 4;
+  }
+
+  .footer_location {
+    grid-area: span 1 / span 4 / span 1 / span 4;
+  }
+}
